@@ -11,3 +11,5 @@
 *.txt
 *.pathes
 *_00*
+*.bit
+*.json

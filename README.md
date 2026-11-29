@@ -1,7 +1,5 @@
 # Exemplary NEORV32 Setups and Projects
 
-[![Containers](https://img.shields.io/github/actions/workflow/status/stnolting/neorv32-setups/Containers.yml?branch=main&longCache=true&style=flat-square&label=Containers&logo=Github%20Actions&logoColor=fff)](https://github.com/stnolting/neorv32-setups/actions?query=workflow%3AContainers)
-[![Implementation](https://img.shields.io/github/actions/workflow/status/stnolting/neorv32-setups/Implementation.yml?branch=main&longCache=true&style=flat-square&label=Implementation&logo=Github%20Actions&logoColor=fff)](https://github.com/stnolting/neorv32-setups/actions?query=workflow%3AImplementation)
 [![License](https://img.shields.io/github/license/stnolting/neorv32-setups?longCache=true&style=flat-square&label=License)](https://github.com/stnolting/neorv32-setups/blob/main/LICENSE)
 
 * [**Community Projects** (hardware / software)](#community-projects)
@@ -13,10 +11,6 @@
 This repository provides community projects as well as exemplary setups for different FPGAs, platforms, boards
 and toolchains for the [**NEORV32 RISC-V Processor**](https://github.com/stnolting/neorv32).
 Project maintainers may make pull requests against this repository to add or link their setups and projects.
-
-> [!TIP]
-> **Ready-to-use bitstreams** for the provided _open source toolchain-based setups_ are available via the assets of the[Implementation Workflow](https://github.com/stnolting/neorv32-setups/actions/workflows/Implementation.yml).
-
 
 ## Community Projects
 
@@ -30,8 +24,6 @@ This list shows projects that focus on custom hard- or software modifications, s
 | :earth_africa: [neorv32-xmodem-bootloader](https://www.emb4fun.de/riscv/neorv32xboot/index.html) | A XModem Bootloader for the DE0-Nano board | [emb4fun](https://github.com/emb4fun) |
 | :earth_africa: [neorv32-xip-bootloader](https://github.com/betocool-prog/neorv32-xip-bootloader) | A XIP (eXecute In Place) Bootloader for the NEORV32| [betocool-prog](https://github.com/betocool-prog) |
 | :earth_africa: [FPGA-Based AI Accelerator with NEORV32 CFS](https://github.com/AbdulrahmanGhaleb/FPGA-Based-AI-Accelerator-) | Custom FPGA-based neural network inference accelerator integrated with the NEORV32 RISC-V soft-core via the Custom Functions Subsystem (CFS). | [Abdulrahman Ghaleb](https://github.com/AbdulrahmanGhaleb) |
-
-
 
 ## Setups using Commercial Toolchains
 
@@ -56,7 +48,6 @@ The setups using commercial toolchains provide pre-configured project files that
 | :file_folder: [`tang-nano-9k`](https://github.com/stnolting/neorv32-setups/tree/main/gowineda/tang-nano-9k)              | Gowin EDA           | [Sipeed Tang Nano 9K](https://wiki.sipeed.com/hardware/en/tang/Tang-Nano-9K/Nano-9K.html)                                         | Gowin LittleBee GW1NR-9 `GW1NR-LV9QN88PC6/I5` | [IvanVeloz](https://github.com/IvanVeloz)
 | :file_folder: [`tang-nano-20k`](https://github.com/stnolting/neorv32-setups/tree/main/gowineda/tang-nano-20k)              | Gowin EDA           | [Sipeed Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)                                         | Gowin Morningside GW2A-18 `GW2AR-LV18QN88C8/I7` | [duvitech-llc](https://github.com/duvitech-llc)
 
-
 ## Setups using Open-Source Toolchains
 
 Most OSS setups using open-source toolchains are located in the
@@ -77,9 +68,7 @@ there for more information how to run a specific setup and how to add new target
 | :earth_africa: [`ULX3S-SDRAM`](https://github.com/zipotron/neorv32-complex-setups)          | GHDL, Yosys, nextPNR | [ULX3S](https://radiona.org/ulx3s/)                                                                           | Lattice ECP5 `LFE5U-85F-6BG381C`          | [zipotron](https://github.com/zipotron) |
 | :file_folder: [`TangNano20k`](https://github.com/stnolting/neorv32-setups/tree/main/osflow) | GHDL, Yosys, nextPNR | [Tang Nano 20K](https://wiki.sipeed.com/hardware/en/tang/tang-nano-20k/nano-20k.html)                         | GOWIN GW2AR `GW2AR-18 QN88`          | [d-orthofer](https://github.com/d-orthofer) |
 
-
 ------------------------------------------------------
-
 
 ### Adding Your Project or Setup
 
@@ -92,19 +81,7 @@ Please respect the following guidelines if you'd like to add or link your setup/
   * use the :file_folder: emoji (`:file_folder:`) if the setup is located in this repository; use the :earth_africa:
 emoji (`:earth_africa:`) if it is a link to your local project
   * please add a `README.md` file to give some brief information about the setup and a `.gitignore` file to keep things clean
-  * for local setups you can add your setup to the [implementation](https://github.com/stnolting/neorv32-setups/blob/main/.github/generate-job-matrix.py)
-GitHub actions workflow to automatically generate up-to-date bitstreams for your setup
 * for **projects**:
   * provide a link to your project (use the :earth_africa: (`:earth_africa:`) emoji)
   * provide a short description
   * further information should be provided by a project-local README
-
-
-### Setup-Specific NEORV32 Software Framework Modifications
-
-In order to use the features provided by the setups, minor *optional* changes can be made to the default NEORV32 setup.
-
-* To change the default data memory size take a look at the User Guide section
-[_General Software Framework Setup_](https://stnolting.github.io/neorv32/ug/#_general_software_framework_setup)
-* To modify the SPI flash base address for storing/booting software application see User Guide section
-[_Customizing the Internal Bootloader_](https://stnolting.github.io/neorv32/ug/#_customizing_the_internal_bootloader)
