@@ -1,0 +1,8 @@
+/vivado*
+/.Xil
+/work/*
+/sim/build
+/sim/*.exe
+/sim/*.o
+/dfx_runtime.txt
+/sim/*.log
