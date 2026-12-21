@@ -26,4 +26,11 @@ for the according FPGA pin mapping.
   * bits 4..7 are (not actually used) connected to PMOD `JA` connector pins 1-4
 * UART0 signals `uart0_txd_o` and `uart0_rxd_i` are connected to the on-board USB-UART chip
 
+## Simulation
 
+`sim/ghdl.sh` simulates the top entity with GHDL, using the board clock and reset polarity,
+and prints the bootloader output of UART0 to the console:
+
+```
+bash sim/ghdl.sh
+```
