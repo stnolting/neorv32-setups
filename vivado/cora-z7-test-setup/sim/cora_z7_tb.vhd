@@ -1,0 +1,49 @@
+-- Smoke test for the Cora Z7 setup: run the bootloader top entity with the
+-- on-board clock (125 MHz) and the BTN0 reset polarity (high = pressed), and
+-- print the UART0 output (19200 baud) to the simulator console.
+
+library ieee;
+use ieee.std_logic_1164.all;
+
+library neorv32;
+
+entity cora_z7_tb is
+end entity;
+
+architecture cora_z7_tb_rtl of cora_z7_tb is
+
+  constant f_clock_c : natural := 125000000;
+  constant t_clock_c : time := (1 sec) / f_clock_c;
+
+  signal clk  : std_ulogic := '0';
+  signal btn0 : std_ulogic := '1'; -- button pressed: processor in reset
+  signal leds : std_ulogic_vector(7 downto 0);
+  signal txd  : std_ulogic;
+
+begin
+
+  clk  <= not clk after (t_clock_c / 2);
+  btn0 <= '0' after 1 us; -- release the button
+
+  -- no generic map: same defaults as the Vivado project (CLOCK_FREQUENCY = 125 MHz)
+  dut: entity work.neorv32_test_setup_bootloader
+  port map (
+    clk_i       => clk,
+    rstn_i      => btn0,
+    gpio_o      => leds,
+    uart0_txd_o => txd,
+    uart0_rxd_i => '1'
+  );
+
+  uart_rx: entity neorv32.sim_uart_rx
+  generic map (
+    NAME => "cora_z7.uart0",
+    FCLK => real(f_clock_c),
+    BAUD => 19200.0
+  )
+  port map (
+    clk => clk,
+    rxd => txd
+  );
+
+end architecture;

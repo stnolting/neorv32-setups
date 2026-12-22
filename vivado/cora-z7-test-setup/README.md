@@ -37,3 +37,12 @@ configuration and entity details and oin_constraints.xdc for the according FPGA 
   * bit 0 is connected to blue LED on LD0
   * bits 1..7 are connected to the expansion header CK_IO1-7
 * UART0 signals `uart0_txd_o` and `uart0_rxd_i` are connected to CK_IO9 and CK_IO10
+
+## Simulation
+
+`sim/ghdl.sh` simulates the top entity with GHDL, using the board clock and reset polarity,
+and prints the bootloader output of UART0 to the console:
+
+```
+bash sim/ghdl.sh
+```

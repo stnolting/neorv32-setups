@@ -37,3 +37,12 @@ configuration and entity details and 'pin_constraints.xdc' for the according FPG
 * GPIO output port `gpio_o`
   * bits 0..7 are connected to the expansion header
 * UART0 signals `uart0_txd_o` and `uart0_rxd_i` are connected to the expansion header
+
+## Simulation
+
+`sim/ghdl.sh` simulates the top entity with GHDL, using the board clock and reset polarity,
+and prints the bootloader output of UART0 to the console:
+
+```
+bash sim/ghdl.sh
+```

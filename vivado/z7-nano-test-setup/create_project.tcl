@@ -68,6 +68,9 @@ add_files -fileset constrs_1 $fileset_constraints
 ## Simulation-only
 add_files -fileset sim_1 $fileset_sim
 
+# The board clock is 50 MHz, the top entity defaults to 100 MHz
+set_property generic {CLOCK_FREQUENCY=50000000} [current_fileset]
+
 # Run synthesis, implementation and bitstream generation
 launch_runs impl_1 -to_step write_bitstream
 wait_on_run impl_1
