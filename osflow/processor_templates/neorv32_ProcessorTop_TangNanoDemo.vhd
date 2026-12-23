@@ -77,7 +77,7 @@ begin
     IO_CLINT_EN       => true,              -- implement core local interruptor (CLINT)?
     IO_UART0_EN       => true,              -- implement primary universal asynchronous receiver/transmitter (UART0)?
     IO_NEOLED_EN      => true,              -- implement NeoPixel-compatible smart LED interface (NEOLED)
-    IO_NEOLED_TX_FIFO => 1,                 -- NEOLED FIFO depth, has to be a power of two, min 1
+    IO_NEOLED_FIFO    => 1,                 -- NEOLED FIFO depth, has to be a power of two
     IO_SPI_EN         => true,              -- implement serial peripheral interface (SPI)
     IO_SPI_FIFO       => 1                  -- RTX FIFO depth, has to be a power of two, min 1
   )
