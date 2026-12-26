@@ -25,7 +25,6 @@ entity neorv32_dmem is
   port (
     -- global control --
     clk_i      : in  std_ulogic;                     -- clock, trigger on rising edge
-    rstn_i     : in  std_ulogic;                     -- async reset, low-active
     -- bus request --
     req_addr_i : in  std_ulogic_vector(31 downto 0); -- access address (byte-addressing)
     req_data_i : in  std_ulogic_vector(31 downto 0); -- write data
