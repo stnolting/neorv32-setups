@@ -43,6 +43,17 @@ The makefiles in this subdir are agnostic to the installation procedure.
 Any solution which makes them available in the PATH is suitable.
 Moreover, if necessary, command names can be overriden through [tools.mk](tools.mk).
 
+Yosys reads the VHDL sources with the [GHDL plugin](https://github.com/ghdl/ghdl-yosys-plugin).
+If the plugin is not built into your Yosys (for example in the
+[OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build)), set `GHDL_PLUGIN_MODULE` to the name of the plugin
+or to the path of its `ghdl.so`:
+
+```sh
+make BOARD=Fomu GHDL_PLUGIN_MODULE=ghdl Minimal
+```
+
+Without it, synthesis stops with `ERROR: No such command: ghdl`.
+
 In the CI workflow of this repository, two tool setup procedures are showcased:
 
 * On `ubuntu-latest`, an all-in-one GNU/Linux container based on `impl` from
