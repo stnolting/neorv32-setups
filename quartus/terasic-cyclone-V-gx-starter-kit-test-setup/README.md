@@ -63,3 +63,12 @@ If not already available, this script will create a `work` folder in this direct
 19200 Baud, 8 data bits, 1 stop bit, no parity bits, no transmission / flow control protocol (raw bytes only), newline on `\r\n` (carriage return & newline)
 9. now you can communicate with the bootloader console and upload a new program. Check out the [example programs](https://github.com/stnolting/neorv32/tree/master/sw/example)
 and see section "Let's Get It Started" of the :page_facing_up: [NEORV32 data sheet](https://raw.githubusercontent.com/stnolting/neorv32/master/docs/NEORV32.pdf) for further resources.
+
+## Simulation
+
+`sim/ghdl.sh` simulates the top entity with GHDL, using the board clock and reset polarity,
+and prints the bootloader output of UART0 to the console:
+
+```
+bash sim/ghdl.sh
+```

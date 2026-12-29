@@ -51,3 +51,12 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 Connect a serial terminal at **19200 baud, 8N1** to interact with the bootloader.
+
+## Simulation
+
+`sim/ghdl.sh` simulates the top entity with GHDL, using the board clock and reset polarity,
+and prints the bootloader output of UART0 to the console:
+
+```
+bash sim/ghdl.sh
+```

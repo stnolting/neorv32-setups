@@ -63,3 +63,12 @@ The `create_project.tcl` TCL script in this directory can be used to create a co
 5. Now you can communicate with the bootloader console and upload a new program.
 Check out the [example programs](https://github.com/stnolting/neorv32/tree/master/sw/example)
 and see section "Let's Get It Started" of the :page_facing_up: [NEORV32 data sheet](https://raw.githubusercontent.com/stnolting/neorv32/master/docs/NEORV32.pdf) for further resources.
+
+## Simulation
+
+`sim/ghdl.sh` simulates the top entity with GHDL, using the board clock and reset polarity,
+and prints the bootloader output of UART0 to the console:
+
+```
+bash sim/ghdl.sh
+```
